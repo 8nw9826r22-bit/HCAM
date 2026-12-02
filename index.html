@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cam">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Cam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <main id="stage">
+    <div id="frame">
+      <canvas id="view" width="640" height="480"></canvas>
+      <i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>
+      <div id="status"><span id="statusDot"></span><span id="statusText">STBY</span></div>
+    </div>
+  </main>
+
+  <aside id="controls">
+    <div id="zoomWrap">
+      <div id="zoomBar"><div id="zoomFill"></div></div>
+      <div id="rocker">
+        <button id="zoomOut" type="button" aria-label="Zoom out (wide)">W</button>
+        <button id="zoomIn" type="button" aria-label="Zoom in (tele)">T</button>
+      </div>
+    </div>
+
+    <button id="rec" type="button" aria-label="Record"><span></span></button>
+
+    <button id="flash" type="button" aria-label="Flash" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z"/></svg>
+    </button>
+  </aside>
+</div>
+
+<!-- hidden live camera feed (kept "visible" to the browser so iOS keeps decoding it) -->
+<video id="cam" playsinline muted autoplay></video>
+
+<section id="review" hidden>
+  <video id="reviewVideo" playsinline controls loop></video>
+  <div id="reviewBar">
+    <button id="discard" type="button" class="btn ghost">Discard</button>
+    <button id="save" type="button" class="btn solid">Save to Camera Roll</button>
+  </div>
+</section>
+
+<section id="msg" hidden>
+  <p id="msgText"></p>
+  <button id="msgBtn" type="button" class="btn solid">Allow camera</button>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
